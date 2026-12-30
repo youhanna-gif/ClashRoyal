@@ -1,34 +1,25 @@
+import java.util.ArrayList;
 import javax.swing.JFrame;
-import javax.swing.JPanel;
-import java.awt.Dimension;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
+import javax.swing.SwingUtilities;
 
-public class Main extends JPanel {
-    private ArenaBattlefield arena;
-
-    public Main(ArenaBattlefield arena) {
-        this.arena = arena;
-        setPreferredSize(new Dimension(
-                ArenaBattlefield.COLS * ArenaBattlefield.TILE_WIDTH,
-                ArenaBattlefield.ROWS * ArenaBattlefield.TILE_HEIGHT
-        ));
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        arena.render((Graphics2D) g);
-    }
-
+public class Main {
     public static void main(String[] args) {
-        JFrame frame = new JFrame("Arena Battle");
-        ArenaBattlefield arena = new ArenaBattlefield(null, null);
+        SwingUtilities.invokeLater(() -> {
 
-        frame.add(new Main(arena));
-        frame.pack();
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
+            Player bottomPlayer = new Player(5.0, "Player 1", 0, true, new ArrayList<>());
+            Player topPlayer = new Player(5.0, "Player 2", 0, false, new ArrayList<>());
+
+            // Notice the opposite player orders between these two constructors
+            ArenaBattlefield arena = new ArenaBattlefield(topPlayer, bottomPlayer);
+            GamePanel gamePanel = new GamePanel(arena, bottomPlayer, topPlayer);
+
+            JFrame frame = new JFrame("Clash Royale");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setResizable(false);
+            frame.add(gamePanel);
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+        });
     }
 }

@@ -18,6 +18,7 @@ public class ElixirManager {
             currentElixir=Math.min(MAX_ELIXIR,currentElixir+(0.1/interval));
         });
     }
+
     public void start(){
         regenTimer.start();
     }

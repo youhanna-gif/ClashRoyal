@@ -4,15 +4,15 @@ import java.util.List;
 import java.util.Queue;
 
 public class Player {
-    private double elixir;
     private String name;
+    private ElixirManager elixirManager;
     private int crowns;
     private boolean isBottomPlayer;
     private List<Card> hand;
     private Queue<Card> drawQueue;
 
     public Player(double elixir, String name, int crowns, boolean isBottomPlayer,List<Card> deck){
-        this.elixir=elixir;
+        this.elixirManager = new ElixirManager();
         this.name=name;
         this.crowns= crowns;
         this.isBottomPlayer=isBottomPlayer;
@@ -20,7 +20,7 @@ public class Player {
         this.drawQueue=new LinkedList<Card>();
 
 
-        for (int i=0;i<8;i++){
+        for (int i = 0; i < Math.min(8, deck.size()); i++) {
             if(i<4){
                 hand.add(deck.get(i));
             } else{
@@ -28,8 +28,8 @@ public class Player {
             }
         }
     }
-    public double getElixir(){
-        return elixir;
+    public ElixirManager getElixirManager() {
+        return elixirManager;
     }
     public int getCrowns(){
         return crowns;
@@ -46,13 +46,14 @@ public class Player {
     public Card getNextCard(){
         return drawQueue.peek();
     }
-    public void playCard(Card card){
+    public boolean playCard(Card card){
         int cardSlots = getHand().indexOf(card);
-        if (cardSlots !=-1 && elixir>= card.getElixirCost()){
-            elixir-=card.getElixirCost();
+        if (cardSlots !=-1 && elixirManager.spend(card.getElixirCost())){
             drawQueue.offer(card);
             hand.set(cardSlots, drawQueue.poll());
+            return true;
         }
+        return false;
     }
 
 }

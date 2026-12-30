@@ -1,8 +1,8 @@
 import java.awt.*;
 
 public abstract class ArenaEntity implements Attackable {
-    protected int x;            //the placement of the Entity(card) in the x axis
-    protected int y;            //the placement of the Entity(card) in the y axis
+    protected double x;            //the placement of the Entity(card) in the x axis
+    protected double y;            //the placement of the Entity(card) in the y axis
     protected Player owner;     //this will give the ownership of the Entity either it's the Player or the BotAI(opponent)
     protected int hp;    //The hp that the entity have that's changing throughout that decrease by taking damage
 
@@ -11,6 +11,12 @@ public abstract class ArenaEntity implements Attackable {
         this.y=y;
         this.owner=owner;
         this.hp =hp;
+    }
+    public boolean occupiesTiles() {
+        return false;
+    }
+    public int getSize() {
+        return 1;
     }
     @Override
     public void takeDamage(int amount){     //gives the new updated hp when taking damage
@@ -24,10 +30,10 @@ public abstract class ArenaEntity implements Attackable {
             return false;
         }
     }
-    public int getX(){
+    public double getX(){
         return x;
     }
-    public int getY(){
+    public double getY(){
         return y;
     }
 
