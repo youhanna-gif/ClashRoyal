@@ -1,1 +1,1 @@
-The game is a brilliant piece of code that was worked on by experts and specialists in game developing so feel free to ask anyone of the contributers but don't expect a response and use it with caution !!! 
+The game is a brilliant piece of code that was worked on by experts and specialists in game developing so feel free to ask anyone of the collaborators but don't expect a response and use it with caution !!! 
